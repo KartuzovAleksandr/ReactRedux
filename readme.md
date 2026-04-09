@@ -91,7 +91,6 @@ flowchart TD
     - increaseQty / decreaseQty / setQty / removeFromCart / clearCart
   end
 ```
-
 ---
 
 ## Пример последовательности (пользователь добавляет товар)
