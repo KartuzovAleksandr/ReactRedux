@@ -59,9 +59,9 @@ Actions / reducers (созданы через createSlice):
 
 ---
 
-## Поток действий (диаграмма в Mermaid mmd)
+## Поток действий
 
-```mmd
+```mermaid
 flowchart TD
   UI_ProductList["UI: ProductList / ProductItem"] -->|click 'Добавить'| Action_Add[/"Action: addToCart({id})"/]
   UI_Cart["UI: Cart / CartItem"] -->|click '+'| Action_Inc[/"Action: increaseQty({id})"/]
