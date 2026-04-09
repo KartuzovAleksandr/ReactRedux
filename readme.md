@@ -60,7 +60,6 @@ Actions / reducers (созданы через createSlice):
 ---
 
 ## Поток действий
-
 ```mermaid
 flowchart TD
   UI_ProductList["UI: ProductList / ProductItem"] -->|click 'Добавить'| Action_Add[/"Action: addToCart({id})"/]
@@ -70,9 +69,12 @@ flowchart TD
   UI_Cart -->|click 'Удалить'| Action_Remove[/"Action: removeFromCart({id})"/]
   UI_Cart -->|click 'Очистить'| Action_Clear[/"Action: clearCart()"/]
 
-  subgraph Redux
+  subgraph Redux ["Redux Toolkit"]
     Dispatcher[/"RTK: dispatch()"/] --> Reducer[/"cartSlice.reducer (immer)"/]
     Reducer --> Store["Store: state.cart"]
+    
+    Note[/"💡 Reducers mutate state.cart:\n- addToCart: create/increment item\n- increaseQty / decreaseQty / setQty\n- removeFromCart / clearCart"/]
+    Note -.-> Reducer
   end
 
   Action_Add --> Dispatcher
@@ -84,12 +86,6 @@ flowchart TD
 
   Store --> UI_ProductList
   Store --> UI_Cart
-
-  note right of Reducer
-    Reducers mutate state.cart:
-    - addToCart: create/increment item
-    - increaseQty / decreaseQty / setQty / removeFromCart / clearCart
-  end
 ```
 ---
 
